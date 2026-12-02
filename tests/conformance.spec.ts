@@ -169,6 +169,33 @@ test.describe('@conformance snapshot contract', () => {
     expect(focused?.references.find((reference) => reference.kind === 'aria-describedby')?.target).toBe(remote?.id);
   });
 
+  test('focus scope anchors inside the selected root when focus is outside it', async ({ page }) => {
+    const adapter = await loadAdapter();
+    await page.setContent(`<main><section id="noise">${'<p>noise</p>'.repeat(400)}</section><section id="panel"><h2 id="panel-title">Panel</h2><button id="panel-action">Go</button></section><input id="outside"></main>`);
+    const ids = async () => {
+      const document = (await adapter.capture(page, { mode: 'focus', root: '#panel', maxNodesPerFrame: 100 })).documents[0]!;
+      return document.nodes.flatMap((node) => node.attributes.filter(([key]) => key === 'id').map(([, value]) => value));
+    };
+
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    expect(await ids()).toEqual(expect.arrayContaining(['panel', 'panel-title', 'panel-action']));
+
+    await page.focus('#outside');
+    const outside = await ids();
+    expect(outside).toEqual(expect.arrayContaining(['panel', 'panel-title', 'panel-action']));
+    expect(outside).not.toContain('outside');
+  });
+
+  test('focus scope includes the subtree of a focused container', async ({ page }) => {
+    const adapter = await loadAdapter();
+    await page.setContent(`<main><div id="grid" tabindex="0" role="grid"><div id="cell-a" role="gridcell">A</div><div id="cell-b" role="gridcell">B</div></div></main>`);
+    await page.focus('#grid');
+    const document = (await adapter.capture(page, { mode: 'focus', maxNodesPerFrame: 500 })).documents[0]!;
+    const ids = document.nodes.flatMap((node) => node.attributes.filter(([key]) => key === 'id').map(([, value]) => value));
+
+    expect(ids).toEqual(expect.arrayContaining(['grid', 'cell-a', 'cell-b']));
+  });
+
   test('viewport scope excludes distant and non-rendered branches', async ({ page }) => {
     const adapter = await loadAdapter();
     await page.goto('/scenario/viewport-boundaries?seed=18');

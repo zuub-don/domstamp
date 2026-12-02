@@ -164,7 +164,7 @@ async function captureDocument(
         let count = 0;
         while (pending.length && count < limit) {
           const current = pending.pop()!;
-          if (included.has(current)) continue;
+          if (current !== root && included.has(current)) continue;
           included.add(current);
           count += 1;
           const children = childrenOf(current, Math.max(0, limit - count));
@@ -173,9 +173,17 @@ async function captureDocument(
         if (pending.length) nodesTruncated = true;
       };
 
+      const withinSelectedRoot = (node: Node): boolean => {
+        for (let current: Node | null = node; current; current = composedParent(current)) {
+          if (current === selectedRoot) return true;
+        }
+        return false;
+      };
+
       const focusSet = (): Set<Node> => {
         const included = new Set<Node>();
-        const active = deepActiveElement() ?? selectedRoot;
+        const focused = deepActiveElement();
+        const active = focused && withinSelectedRoot(focused) ? focused : selectedRoot;
         includeWithAncestors(included, active);
         includeSubtree(included, active);
 

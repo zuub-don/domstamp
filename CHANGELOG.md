@@ -11,6 +11,7 @@ The source history follows Semantic Versioning. npm availability is recorded sep
 - Added guarded, provenance-enabled release automation with tag, changelog, browser-matrix, and tarball-content gates.
 - Raised the Puppeteer adapter peer range to Puppeteer 25, removing the vulnerable downloader dependency chain from the development graph.
 - Removed TypeScript compiler cache data from the Puppeteer package tarball.
+- Fixed focus scope with a `root` selector: the anchor now stays inside the selected root, so a capture can no longer come back empty when focus is outside it, and a focused container's subtree is included. Applies to the Playwright and Puppeteer adapters.
 
 ## 0.2.0 — source preview (npm unpublished)
 
