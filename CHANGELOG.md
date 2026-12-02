@@ -2,7 +2,7 @@
 
 The source history follows Semantic Versioning. npm availability is recorded separately because the initial package publication requires external registry ownership.
 
-## 0.3.0 — 2026-09-01
+## 0.3.0 — 2026-12-02
 
 - Added Schema 3 evidence provenance with explicit completeness, privilege, and sensitivity labels.
 - Added framework-neutral evidence-provider orchestration and stable provider failure semantics.
@@ -12,6 +12,8 @@ The source history follows Semantic Versioning. npm availability is recorded sep
 - Raised the Puppeteer adapter peer range to Puppeteer 25, removing the vulnerable downloader dependency chain from the development graph.
 - Removed TypeScript compiler cache data from the Puppeteer package tarball.
 - Fixed focus scope with a `root` selector: the anchor now stays inside the selected root, so a capture can no longer come back empty when focus is outside it, and a focused container's subtree is included. Applies to the Playwright and Puppeteer adapters.
+- Raised the supported Node.js floor to 22 for every package, matching CI; Node.js 20 reached end of life in April 2026. `version:check` now rejects packages whose `engines.node` differs from the root.
+- Updated development dependencies to resolve high and moderate `npm audit` findings.
 
 ## 0.2.0 — source preview (npm unpublished)
 
