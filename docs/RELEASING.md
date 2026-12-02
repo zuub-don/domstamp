@@ -6,7 +6,7 @@ Domstamp publishes all four packages at one version. A release is valid only whe
 
 Before the first npm publication:
 
-1. Claim `domstamp` and create or obtain control of the `@domstamp` npm organization. A registry 404 is only an availability observation, not ownership.
+1. Create or obtain control of the `@domstamp` npm organization. The unscoped `domstamp` name can be claimed only by its first publish. A registry 404 is only an availability observation, not ownership.
 2. Protect `main` and require the package and browser-matrix CI jobs.
 3. Create a protected GitHub environment named `npm` with required reviewers.
 4. Add an npm automation token as the environment secret `NPM_TOKEN` for the bootstrap publication.

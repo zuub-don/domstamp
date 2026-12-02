@@ -20,7 +20,7 @@ Domstamp releases `domstamp`, `@domstamp/tq1`, `@domstamp/playwright`, and `@dom
 
 The repository owner must complete these external steps once:
 
-1. Claim `domstamp` and establish the `@domstamp` npm organization.
+1. Establish the `@domstamp` npm organization. The unscoped `domstamp` name can be claimed only by its first publish.
 2. Protect `main` and require both CI jobs.
 3. Create a protected GitHub environment named `npm` with required reviewers.
 4. Add `NPM_TOKEN` to that environment for the bootstrap publication.

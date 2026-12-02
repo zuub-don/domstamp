@@ -18,7 +18,7 @@ application or agent
 domstamp core ── validation · limits · retries · plugins
         │
         ▼
-typed adapter ── Playwright today; other drivers can implement the contract
+typed adapter ── Playwright and Puppeteer today; other drivers can implement the contract
         │
         ▼
 browser state
@@ -28,7 +28,7 @@ The core never imports Playwright or an application framework. The adapter targe
 
 ## Why capabilities are explicit
 
-Browser boundaries are not interchangeable. Closed Shadow DOM, a native accessibility tree, pixels, and DOM redaction require different access or capture mechanisms. Every adapter declares what it supports. Domstamp resolves the requested configuration and rejects unsupported combinations before browser work starts.
+Browser boundaries are not interchangeable. Closed Shadow DOM, a native accessibility tree, pixels, and pixel redaction require different access or capture mechanisms. Every adapter declares what it supports. Domstamp resolves the requested configuration and rejects unsupported combinations before browser work starts.
 
 This prevents a dangerous failure mode: returning a valid-looking snapshot that silently omitted the part the caller depended on.
 
@@ -36,4 +36,4 @@ This prevents a dangerous failure mode: returning a valid-looking snapshot that 
 
 Lossless means values represented by the schema survive capture and TQ1 round trips exactly. It does **not** mean the library can observe inaccessible browser state.
 
-See [Browser boundaries](/concepts/browser-boundaries/) for the precise current envelope.
+See [Browser boundaries](../browser-boundaries/) for the precise current envelope.

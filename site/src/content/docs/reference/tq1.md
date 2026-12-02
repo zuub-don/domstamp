@@ -32,8 +32,10 @@ It rejects:
 
 - cyclic graphs;
 - `NaN` and infinite numbers;
-- `undefined`, symbols, functions, and other non-JSON values;
+- `undefined`, symbols, functions, bigints, and other non-JSON primitives;
 - nesting deeper than the configured limit.
+
+Class instances such as `Date` or `Map` are not rejected; they are encoded as plain objects of their own enumerable properties, so convert them to JSON-compatible values first.
 
 Compression level must be an integer from `-1` through `9`. Depth cannot exceed exported `MAX_TQ1_DEPTH` (`1_024`).
 

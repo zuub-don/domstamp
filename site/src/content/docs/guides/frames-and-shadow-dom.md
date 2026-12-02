@@ -46,7 +46,7 @@ features: {
 
 An open root appears as a `shadow-root` node under its host. Node paths use an `s` segment for the boundary. Deep focus follows nested open roots.
 
-Closed roots are not accessible through `element.shadowRoot`. The Playwright adapter therefore does not advertise `closed-shadow-roots` and rejects `shadowRoots: 'all-available'`.
+Closed roots are not accessible through `element.shadowRoot`. The default Playwright adapter therefore does not advertise `closed-shadow-roots` and rejects `shadowRoots: 'all-available'`. To capture author-created closed roots, opt into preload instrumentation as described in [Capture closed Shadow DOM](../closed-shadow-dom/).
 
 ## Template contents
 

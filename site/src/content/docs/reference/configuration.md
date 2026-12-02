@@ -127,7 +127,7 @@ type DataPolicy =
     };
 ```
 
-Default: `{ mode: 'lossless' }`. Structural redaction is a trusted core transform and therefore does not require adapter support. It covers literal text needles, selected attributes, runtime input values, metadata, styles, references, and accessibility strings according to the policy.
+Default: `{ mode: 'lossless' }`. In `redact` mode, omitted fields default to `inputValues: true`, `urls: true`, `titles: true`, `accessibility: false`, `replacement: '[REDACTED]'`, and `attributes: ['authorization', 'cookie', 'data-secret', 'data-token', 'set-cookie', 'value']` (matched case-insensitively); Playwright uses `pixelMaskColor: '#000000'` when none is given. Structural redaction is a trusted core transform and therefore does not require adapter support. It covers literal text needles, selected attributes, runtime input values, metadata, styles, references, and accessibility strings according to the policy.
 
 When pixels are enabled, redaction requires at least one `pixelMasks` selector and an adapter advertising `redaction`. Playwright resolves every selector in every captured frame and masks matching regions before screenshot bytes leave the page boundary.
 
@@ -139,4 +139,4 @@ adapter: {
 }
 ```
 
-This list replaces the adapter’s minimal computed-style list when `computedStyles` is not an explicit array.
+This list replaces the adapter’s minimal computed-style list and also takes precedence over an explicit `computedStyles` array. `computedStyles: 'all'` still captures every computed property, and `layout: false` captures no styles.

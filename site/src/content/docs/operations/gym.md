@@ -29,6 +29,7 @@ The runner uses the pinned Playwright image and tests Chromium, Firefox, and Web
 - deterministic mutation clocks and virtualized lists;
 - ARIA perception graphs and masked screenshot evidence;
 - structural secret redaction across DOM, metadata, and accessibility;
+- credential and one-time-code redaction boundaries on a simulated MFA portal;
 - generated CSS content, canvas evidence, and closed-root non-claims;
 - detached frame churn and hostile page-prototype failure containment;
 - configurable wide documents up to 1,000,000 nodes;
