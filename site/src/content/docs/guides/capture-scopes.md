@@ -53,7 +53,7 @@ Focus scope keeps:
 The result is a compact inward snapshot for diagnosis rather than a lossy text summary.
 
 :::note[No focus]
-If the document has no focused element, the selected root becomes the focus anchor.
+If nothing inside the selected root has focus, including when focus is on `<body>` or elsewhere in the page, the selected root becomes the focus anchor. The anchor's own subtree is always included.
 :::
 
 ## Root selectors
