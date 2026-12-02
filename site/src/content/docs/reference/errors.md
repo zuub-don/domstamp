@@ -20,22 +20,22 @@ Expected library failures are `DomstampError` instances with stable codes.
 ```ts
 import { isDomstampError } from 'domstamp';
 
-try {
-  await domstamp.capture(page);
-} catch (error) {
-  if (isDomstampError(error)) {
+async function captureOrRecover(page) {
+  try {
+    return await domstamp.capture(page);
+  } catch (error) {
+    if (!isDomstampError(error)) throw error;
     switch (error.code) {
       case 'TIMEOUT':
         // Reduce capture scope or apply a task-specific retry policy.
-        break;
+        return undefined;
       case 'UNSUPPORTED_CAPABILITY':
         console.error(error.details.missing);
-        break;
+        return undefined;
       default:
         throw error;
     }
   }
-  throw error;
 }
 ```
 

@@ -53,7 +53,7 @@ Focus scope keeps:
 The result is a compact inward snapshot for diagnosis rather than a lossy text summary.
 
 :::note[No focus]
-If `document.activeElement` is `null`, the selected root becomes the focus anchor. When nothing has focus, browsers normally report `<body>` as the active element, so `<body>` is the anchor.
+If the document has no focused element, the selected root becomes the focus anchor.
 :::
 
 ## Root selectors
