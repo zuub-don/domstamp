@@ -1,6 +1,6 @@
 {
   "name": "@domstamp/puppeteer",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Puppeteer adapter for the framework-neutral Domstamp snapshot API.",
   "keywords": [
     "puppeteer",
@@ -33,8 +33,8 @@
     "prepublishOnly": "node ../../scripts/check-release.mjs"
   },
   "dependencies": {
-    "@domstamp/playwright": "^0.3.0",
-    "domstamp": "^0.3.0"
+    "@domstamp/playwright": "^0.3.1",
+    "domstamp": "^0.3.1"
   },
   "peerDependencies": { "puppeteer-core": ">=25 <26" },
   "publishConfig": { "access": "public", "provenance": true }

@@ -623,7 +623,7 @@ export async function capturePlaywrightSnapshot(page: Page, options: CaptureOpti
           kind: 'closed-shadow-dom',
           frameId: metadata.frameId,
           provider: '@domstamp/playwright',
-          providerVersion: '0.3.0',
+          providerVersion: '0.3.1',
           source: 'preload-instrumentation',
           completeness: instrumentationAvailable ? 'instrumented' : 'unavailable',
           privilege: 'instrumented',

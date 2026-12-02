@@ -33,7 +33,7 @@ export function playwrightAdapter(
     : capabilities;
   return Object.freeze({
     name: '@domstamp/playwright',
-    version: '0.3.0',
+    version: '0.3.1',
     capabilities: new Set(adapterCapabilities),
     async capture(page: Page, { config, signal }: AdapterContext<PlaywrightAdapterOptions>): Promise<DomSnapshot> {
       if (signal.aborted) throw signal.reason;

@@ -36,6 +36,11 @@ for (const path of ['packages/playwright/src/index.ts', 'packages/puppeteer/src/
   }
 }
 
+const walker = readFileSync(new URL('../packages/playwright/src/walker.ts', import.meta.url), 'utf8');
+if (!walker.includes(`providerVersion: '${expected}'`)) {
+  throw new Error(`packages/playwright/src/walker.ts evidence providerVersion does not report ${expected}`);
+}
+
 const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
 if (!changelog.split('\n').some((line) => line.startsWith(`## ${expected} — `))) {
   throw new Error(`CHANGELOG.md has no ${expected} section`);

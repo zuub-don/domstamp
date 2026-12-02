@@ -1,6 +1,6 @@
 {
   "name": "@domstamp/playwright",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Playwright adapter for the framework-neutral Domstamp snapshot API.",
   "keywords": [
     "playwright",
@@ -44,7 +44,7 @@
     "prepublishOnly": "node ../../scripts/check-release.mjs"
   },
   "dependencies": {
-    "domstamp": "^0.3.0",
+    "domstamp": "^0.3.1",
     "yaml": "^2.9.0"
   },
   "peerDependencies": {

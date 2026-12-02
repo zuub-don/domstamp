@@ -2,6 +2,11 @@
 
 The source history follows Semantic Versioning. `0.3.0` is the first version published to npm; earlier entries are source-only previews.
 
+## 0.3.1 — 2026-12-02
+
+- Removed the outdated "Not yet published" notice from the package READMEs shown on npm.
+- Playwright evidence records now report provider version `0.3.1`; `version:check` enforces it on every release.
+
 ## 0.3.0 — 2026-12-02
 
 - Added Schema 3 evidence provenance with explicit completeness, privilege, and sensitivity labels.

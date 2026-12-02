@@ -3,7 +3,7 @@ title: Release status
 description: Honest readiness assessment, current verification, and remaining public-release decisions.
 ---
 
-Domstamp `0.3.0` is a public preview, published to npm on 2026-12-02 with provenance from the protected release workflow. It is not yet a stable 1.0 contract.
+Domstamp `0.3.1` is the current public preview. `0.3.0` was the first npm release on 2026-12-02; every release is published with provenance from the protected release workflow. It is not yet a stable 1.0 contract.
 
 ## Verified now
 
@@ -29,7 +29,7 @@ Domstamp `0.3.0` is a public preview, published to npm on 2026-12-02 with proven
 
 ## Publication
 
-- `domstamp`, `@domstamp/tq1`, `@domstamp/playwright`, and `@domstamp/puppeteer` `0.3.0` are on npm under the `latest` tag, each with a provenance attestation from `release.yml` (GitHub release `v0.3.0`).
+- `domstamp`, `@domstamp/tq1`, `@domstamp/playwright`, and `@domstamp/puppeteer` `0.3.1` are on npm under the `latest` tag, each with a provenance attestation from `release.yml` (GitHub release `v0.3.1`).
 - `main` is protected and requires the `packages` and `browser-matrix` checks.
 - The reviewer-protected `npm` environment accepts deployments only from `v*` tags.
 - The registry also lists a `0.0.0-stage` version for each package. It is not tagged `latest`, has no provenance, and is not a supported release.
