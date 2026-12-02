@@ -5,7 +5,7 @@ description: Install Domstamp, capture a Playwright page, and inspect the result
 
 ## Install
 
-Domstamp is ESM-only and requires Node.js 20 or later.
+Domstamp is ESM-only and requires Node.js 22 or later.
 
 ```bash
 npm install domstamp @domstamp/playwright playwright-core

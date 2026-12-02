@@ -13,10 +13,14 @@ const packages = manifests.map((path) => ({
   manifest: JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
 }));
 const expected = packages[0].manifest.version;
+const expectedNode = packages[0].manifest.engines?.node;
 
 for (const { path, manifest } of packages) {
   if (manifest.version !== expected) {
     throw new Error(`${path} has version ${manifest.version}; expected ${expected}`);
+  }
+  if (manifest.engines?.node !== expectedNode) {
+    throw new Error(`${path} requires node ${manifest.engines?.node}; expected ${expectedNode}`);
   }
   for (const [name, range] of Object.entries(manifest.dependencies ?? {})) {
     if ((name === 'domstamp' || name.startsWith('@domstamp/')) && range !== `^${expected}`) {
@@ -37,4 +41,4 @@ if (!changelog.split('\n').some((line) => line.startsWith(`## ${expected} — `)
   throw new Error(`CHANGELOG.md has no ${expected} section`);
 }
 
-console.log(`Version contract is consistent at ${expected}`);
+console.log(`Version contract is consistent at ${expected} (node ${expectedNode})`);
