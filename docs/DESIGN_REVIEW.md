@@ -22,12 +22,12 @@ The design is suitable for a public source preview. The npm packages should wait
 | Cross-driver ecosystem | good | Playwright and a real Puppeteer session exercise the same contract; the shared walker should become driver-neutral before 1.0 |
 | Accessibility/pixels | good | Playwright emits ARIA perception trees and hashed screenshots; native OS trees remain outside the current promise |
 | Schema evolution | strong | schemas 1 and 2 migrate explicitly to schema 3 with historical fixtures and a declared `0.x`/`1.x` compatibility policy |
-| Release operations | good | Canonical metadata, CI gates, guarded publication, and recovery semantics are defined; npm ownership and protected repository controls remain external |
+| Release operations | good | Canonical metadata, CI gates, guarded publication, and recovery semantics are defined; as of 2026-12-02 the `@domstamp` organization, branch protection, and protected `npm` environment are configured, and first publication is pending |
 
 ## P0 — resolve before publishing
 
-1. Reserve the unscoped `domstamp` package and the `@domstamp` npm organization. Availability checks are not ownership.
-2. Make both CI jobs required, create the reviewer-protected `npm` environment, and supply the bootstrap registry credential.
+1. Reserve the unscoped `domstamp` package and the `@domstamp` npm organization. Availability checks are not ownership. Status 2026-12-02: the `@domstamp` organization exists; the unscoped name can be claimed only by the first publish.
+2. Make both CI jobs required, create the reviewer-protected `npm` environment, and supply the bootstrap registry credential. Status 2026-12-02: done.
 3. Run the final human secrets/privacy review before claiming safe lossless capture. Snapshots can include tokens, personal data, form values, and page text.
 
 ## P1 — required for a high-confidence 1.0

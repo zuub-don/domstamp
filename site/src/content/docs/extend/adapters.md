@@ -103,4 +103,4 @@ const report = await runAdapterConformance(adapter, {
 
 It validates metadata, the `dom` capability, two schema-valid captures, and determinism for a quiescent target. `canonicalize` can remove genuinely driver-specific evidence such as native accessibility IDs before comparison.
 
-Then run the adapter through the shared [Conformance gym](/operations/gym/) for browser semantics, frames, hostile boundaries, scale, and chaos. Tests should use the public `createDomstamp(adapter)` path rather than bypassing core orchestration.
+Then run the adapter through the shared [Conformance gym](../../operations/gym/) for browser semantics, frames, hostile boundaries, scale, and chaos. Tests should use the public `createDomstamp(adapter)` path rather than bypassing core orchestration.

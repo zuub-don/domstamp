@@ -6,7 +6,7 @@ Random browser tests are usually noise. Domstamp Gym uses seeded chaos: the sche
 
 The `chaos-laboratory` scenario combines interacting browser subsystems rather than testing each in isolation:
 
-- focus transfers between light DOM, scrolled content, and nested Shadow DOM;
+- focus transfers between light DOM, scrolled content, and an open Shadow DOM root;
 - runtime input values and selections diverge from markup;
 - branches hide, reorder, clone, and replace;
 - nested scrolling changes geometry without changing topology;
@@ -28,7 +28,7 @@ Every fourth action captures a snapshot, rotating through `document`, `focus`, a
 - bounded traversal;
 - deterministic semantic hashes during a clean replay.
 
-Pointer state and raw epoch numbers are excluded from replay hashes because browsers may synthesize pointer movement and batch MutationObserver deliveries differently. Their semantic status remains validated independently.
+Pointer state and raw epoch numbers are excluded from replay hashes because browsers may synthesize pointer movement and batch MutationObserver deliveries differently. The consistency status (`stable`) is still asserted at every checkpoint.
 
 ## Reproduction
 
@@ -36,7 +36,7 @@ Pointer state and raw epoch numbers are excluded from replay hashes because brow
 CHAOS_SEED=3737844653 CHAOS_STEPS=43 npm run test:chaos -- --project=chromium
 ```
 
-Playwright attaches the exact plan, checkpoint hashes, and replay command to the test report. On failure, delta-debugging removes action chunks while the invariant still fails and emits `chaos-minimized.json`.
+Playwright attaches the exact plan and replay command to the test report, plus checkpoint hashes once both the first run and the replay complete. On failure, delta-debugging removes action chunks while a single campaign over the remaining actions still fails a checkpoint invariant, and emits `chaos-minimized.json`.
 
 ## Why the shrinker matters
 

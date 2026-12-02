@@ -23,7 +23,7 @@ consistency: {
 }
 ```
 
-The Playwright adapter installs its own mutation observer in every frame. It reads the epoch at the beginning of traversal and again after capture yields back to the browser. A changed epoch marks that document `unstable`.
+The Playwright adapter installs its own mutation observer in every frame. It observes the document tree, not the inside of shadow roots. It reads the epoch at the beginning of traversal and again after capture yields back to the browser. A changed epoch marks that document `unstable`.
 
 The core waits `settleMs` and retries snapshots containing an unstable document. If the final attempt remains unstable, the snapshot is returned with an `UNSTABLE_CAPTURE` diagnostic.
 

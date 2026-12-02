@@ -2,7 +2,7 @@
 
 Please use [GitHub Discussions](https://github.com/zuub-don/domstamp/discussions) for design questions and open an issue for reproducible defects or scoped feature proposals. Security reports belong in the private process described in [SECURITY.md](SECURITY.md).
 
-Requirements: Node.js 22 for development and Docker for the complete browser matrix.
+Requirements: Node.js 22.23.4 or later for development (the documentation toolchain, Astro 7, requires it) and Docker for the complete browser matrix.
 
 ```bash
 npm install

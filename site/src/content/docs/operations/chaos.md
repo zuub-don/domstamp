@@ -13,13 +13,13 @@ CHAOS_SEED=3737844653 CHAOS_STEPS=100 npm run test:chaos
 
 The default laboratory combines browser-state faults such as:
 
-- DOM insertion, removal, and reordering;
-- form and focus changes;
-- scroll and pointer movement;
-- visibility and attribute changes;
-- Shadow DOM changes;
-- frame attachment and detachment;
-- virtualized list transitions.
+- branch hiding, reordering, cloning, and replacement;
+- form value, selection, and focus changes;
+- nested scrolling;
+- slot assignment and text changes in an open Shadow DOM root;
+- frame detachment, reattachment, and navigation;
+- bounded live-region churn;
+- network success, delay, 503, disconnect, and truncated bodies.
 
 ## Failure record
 
@@ -28,7 +28,7 @@ Every failing campaign records:
 - seed and step count;
 - exact generated plan;
 - browser project;
-- checkpoint hashes;
+- checkpoint hashes, when both the first run and the replay complete;
 - replay command;
 - Playwright trace and screenshot;
 - minimized failing history when reduction succeeds.
@@ -37,16 +37,15 @@ This record converts “the browser was chaotic” into a reproducible test case
 
 ## Minimization
 
-The reducer removes ranges of operations and replays the candidate plan. It keeps a smaller plan only when the same invariant still fails.
+The reducer removes ranges of operations and replays the candidate plan. It keeps a smaller plan only when a single campaign over the candidate still fails a checkpoint invariant.
 
-Important invariants include:
+Every checkpoint asserts:
 
-- same plan and initial state produce the same semantic checkpoints;
-- all frame parents and owner paths resolve;
-- all node parents and references remain closed;
-- capture does not mutate the inspected page;
-- configured budgets and explicit truncation agree;
-- TQ1 round trips preserve the snapshot exactly.
+- every document reports a `stable` consistency status;
+- all frame parents resolve;
+- node IDs are unique and all node parents and references remain closed;
+- traversal stays within the configured node and depth budgets;
+- the same plan and initial state produce the same semantic checkpoint hashes on replay.
 
 ## Operational use
 

@@ -93,10 +93,10 @@ const domstamp = createDomstamp(playwrightAdapter(), {
 });
 ```
 
-This replaces the adapter’s minimal property list unless the capture supplies an explicit `computedStyles` array or requests `all`.
+This replaces the adapter’s minimal property list and also takes precedence over an explicit `computedStyles` array. Only `computedStyles: 'all'` (every computed property) or `layout: false` (no styles) overrides it.
 
 ## Low-level walker
 
-`capturePlaywrightSnapshot(page, options)` and `PlaywrightCaptureOptions` are exported for specialized integrations. This bypasses core capability checks, evidence-provider orchestration, retries, plugin hooks, deadlines, and schema validation.
+`capturePlaywrightSnapshot(page, options)` and `PlaywrightCaptureOptions` are exported for specialized integrations. This bypasses core capability checks, evidence-provider orchestration, retries, structural redaction, plugin hooks, deadlines, and schema validation.
 
 Use the low-level function only when another orchestration layer provides those guarantees.

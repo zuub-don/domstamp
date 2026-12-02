@@ -47,7 +47,7 @@ The target and adapter-specific options are generic and inferred:
 ```ts
 import type { DomSnapshot, DomstampAdapter } from 'domstamp';
 
-interface Session { snapshot(): Promise<unknown> }
+interface Session { snapshot(): Promise<unknown>; close(): Promise<void> }
 interface DriverOptions { transport: 'local' | 'remote' }
 
 const adapter: DomstampAdapter<Session, DriverOptions> = {

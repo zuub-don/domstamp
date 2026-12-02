@@ -27,7 +27,7 @@ const snapshot = await domstamp.capture(page);
 | Package | Responsibility | Runtime dependencies |
 |---|---|---|
 | `domstamp` | Schema, typed configuration, orchestration, evidence providers, plugins, validation | none |
-| `@domstamp/playwright` | DOM/frame walker, ARIA perception trees, and masked pixel evidence | `playwright-core` peer |
+| `@domstamp/playwright` | DOM/frame walker, ARIA perception trees, and masked pixel evidence | `playwright-core` peer; `yaml` parser |
 | `@domstamp/puppeteer` | Puppeteer DOM, frame, layout, and interaction adapter | `puppeteer-core` peer; shared preview walker |
 | `@domstamp/tq1` | Lossless dictionary and gzip encoding with decode limits | Node standard library |
 

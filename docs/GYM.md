@@ -12,9 +12,9 @@ The suite borrows the useful properties of distributed-systems testing:
 
 1. **Determinism.** Every generated fixture has a seed. Mutations advance only through an explicit logical clock. Locale, timezone, viewport, motion preference, and browser versions are pinned.
 2. **Fault injection.** The finished gym will control network delay, dropped responses, frame churn, DOM mutation, navigation races, renderer pressure, and process restarts at named checkpoints.
-3. **History.** Every run records the seed, scenario, action log, logical ticks, snapshot hashes, browser identity, and artifacts required to replay a failure.
+3. **History.** Every run should record the seed, scenario, action log, logical ticks, snapshot hashes, browser identity, and artifacts required to replay a failure. Today the chaos campaign attaches its seed, plan, checkpoint hashes, and replay command; other cases rely on Playwright traces, screenshots, and videos retained on failure.
 4. **Invariants over examples.** Tests assert round-trip fidelity, stable ordering, referential integrity, scope closure, and deterministic hashes—not only golden files.
-5. **Differential testing.** A production adapter is compared with the simple reference capture, browser-native accessibility/layout sources where available, and the other browser engines.
+5. **Differential testing.** A production adapter should be compared with the simple reference capture, browser-native accessibility/layout sources where available, and the other browser engines.
 6. **Shrinking.** Generated failures must reduce to the smallest DOM, action sequence, and mutation schedule that still violates an invariant.
 
 ## What is stable truth?
@@ -49,6 +49,7 @@ A pixel image is evidence, but it is not a portable semantic oracle. Font raster
 - Codec: dictionary-backed TQ1 structure, gzip transport, and exact round trips
 - Accessibility and pixels: per-frame ARIA perception graphs plus hashed and maskable screenshot evidence
 - Privacy: structural sentinel redaction and pixel-mask invariants
+- Credential boundary (`mfa-portal`): password and security-answer input values are redacted by default, while a one-time code rendered as page text is redacted only when supplied as a literal needle
 - Driver parity: a real Puppeteer-controlled Chromium session on the shared snapshot contract
 - Boundary pressure: generated content, canvas, closed roots, frame churn, hostile hooks, wide DOMs, and repeated sessions
 
@@ -58,13 +59,13 @@ The next layers should be added as independent scenario packs so failures remain
 
 | Pack | Cases |
 |---|---|
-| DOM extremes | malformed markup repair, million-node width, custom-element upgrade timing, XML documents |
-| Components | nested shadow roots, slot reassignment, adopted stylesheets, declarative shadow DOM, closed-root capability declaration |
-| Frames/navigation | sandbox flags, srcdoc, detached frames, redirects, history, BFCache, out-of-process frames |
+| DOM extremes | malformed markup repair, custom-element upgrade timing, XML documents |
+| Components | slot reassignment, adopted stylesheets, declarative shadow DOM, closed-root capability declaration |
+| Frames/navigation | sandbox flags, srcdoc, redirects, history, BFCache, out-of-process frames |
 | Interaction | mouse capture, touch, pen, drag/drop, IME/composition, editable ranges, modal/dialog focus traps |
 | Rendering | pseudo-elements, clipping, stacking contexts, masks, transforms, zoom, canvas, video, WebGL |
 | Accessibility | labels, descriptions, live regions, ownership, hidden/inert rules, invalid ARIA, tree deltas |
-| Mutation races | microtasks, animation frames, observers, streaming HTML, hydration, virtualized lists |
+| Mutation races | microtasks, animation frames, observers, streaming HTML, hydration |
 | Network | delay, abort, offline, cache, service workers, WebSockets, SSE, partial bodies |
 | Security | CSP, Trusted Types, cross-origin isolation, credential redaction modes, hostile page scripts |
 | Scale | million-node documents, long sessions, delta chains, memory ceilings, capture latency budgets |

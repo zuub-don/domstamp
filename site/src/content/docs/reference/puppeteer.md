@@ -35,4 +35,4 @@ Accessibility-tree and pixel capture default to `false` and are not advertised. 
 
 ## Adapter settings
 
-`computedStyleProperties?: readonly string[]` has the same meaning as the Playwright setting: it replaces the minimal computed-style property list unless the capture supplies an explicit list or selects `all`.
+`computedStyleProperties?: readonly string[]` has the same meaning as the Playwright setting: it replaces the minimal computed-style property list and takes precedence over an explicit `computedStyles` list; only `computedStyles: 'all'` or `layout: false` overrides it.

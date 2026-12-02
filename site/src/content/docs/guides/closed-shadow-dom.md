@@ -57,7 +57,7 @@ Expected fields:
 
 ## Traversal and limits
 
-Instrumented roots use ordinary bounded traversal. Nested and dynamically created roots participate in `maxNodesPerFrame`, `maxDepth`, focus scope, mutation consistency, structural redaction, validation, and TQ1 round trips. The `s` path segment crosses both open and instrumented closed-root boundaries.
+Instrumented roots use ordinary bounded traversal. Nested and dynamically created roots participate in `maxNodesPerFrame`, `maxDepth`, focus scope, structural redaction, validation, and TQ1 round trips. The `s` path segment crosses both open and instrumented closed-root boundaries. The mutation observer used for `verify` consistency watches the frame document, so changes made inside shadow roots do not change its epoch.
 
 Cross-origin frames receive the same context preload. Each frame keeps its own evidence record, so a missing instrument cannot be mistaken for an empty frame.
 
