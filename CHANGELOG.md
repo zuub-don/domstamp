@@ -1,6 +1,6 @@
 # Changelog
 
-The source history follows Semantic Versioning. npm availability is recorded separately because the initial package publication requires external registry ownership.
+The source history follows Semantic Versioning. `0.3.0` is the first version published to npm; earlier entries are source-only previews.
 
 ## 0.3.0 — 2026-12-02
 

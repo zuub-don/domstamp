@@ -3,7 +3,7 @@ title: Release status
 description: Honest readiness assessment, current verification, and remaining public-release decisions.
 ---
 
-Domstamp `0.3.0` is a finalized public source preview with a publishable package boundary and guarded release workflow. Release automation is configured; first npm publication is pending, and none of the four packages exists on npm yet. It is not yet a stable 1.0 contract.
+Domstamp `0.3.0` is a public preview, published to npm on 2026-12-02 with provenance from the protected release workflow. It is not yet a stable 1.0 contract.
 
 ## Verified now
 
@@ -27,22 +27,19 @@ Domstamp `0.3.0` is a finalized public source preview with a publishable package
 - A tag/version/changelog release contract, guarded publisher, and documented partial-publish recovery path.
 - Canonical repository, documentation, issue, author, and private vulnerability-reporting metadata.
 
-## Before first publication
+## Publication
 
-Done:
-
-- The `@domstamp` npm organization exists and is controlled by the maintainer. The unscoped `domstamp` name can be claimed only by the first publish.
+- `domstamp`, `@domstamp/tq1`, `@domstamp/playwright`, and `@domstamp/puppeteer` `0.3.0` are on npm under the `latest` tag, each with a provenance attestation from `release.yml` (GitHub release `v0.3.0`).
 - `main` is protected and requires the `packages` and `browser-matrix` checks.
-- The reviewer-protected `npm` environment exists, accepts deployments only from `v*` tags, and holds the bootstrap `NPM_TOKEN`.
-- A draft GitHub release for `v0.3.0` exists; its tag has not been created yet.
+- The reviewer-protected `npm` environment accepts deployments only from `v*` tags.
+- The registry also lists a `0.0.0-stage` version for each package. It is not tagged `latest`, has no provenance, and is not a supported release.
 
 Pending:
 
-1. Publish the `v0.3.0` GitHub release and approve the `npm` environment after the package and browser jobs pass.
-2. Configure trusted publishing once each package exists, then remove the bootstrap token if it is no longer required.
-3. Complete the final human privacy review before making any broader safe-capture claim.
+1. Configure npm trusted publishing for each package, then delete the bootstrap `NPM_TOKEN`.
+2. Complete the final human privacy review before making any broader safe-capture claim.
 
-Follow the exact [release procedure](../releasing/). These steps change external account state and cannot be inferred from source code.
+Follow the exact [release procedure](../releasing/) for later versions.
 
 ## Remaining before 1.0
 
@@ -56,5 +53,4 @@ Follow the exact [release procedure](../releasing/). These steps change external
 
 - “Lossless” covers represented fields and accessible boundaries, not arbitrary browser or heap state.
 - Cross-driver DOM capture is demonstrated with Playwright and Puppeteer. Optional accessibility and pixel evidence remain Playwright-only.
-- Package names appearing available is not proof of ownership.
 - During `0.x`, the current reader retains at least the two immediately preceding schemas. Schemas accepted by the `1.0` reader remain readable throughout `1.x`.

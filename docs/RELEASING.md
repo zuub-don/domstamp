@@ -41,6 +41,8 @@ The workspace publisher uses dependency order: `domstamp`, `@domstamp/tq1`, `@do
 
 ## Verify and recover
 
+After `npm publish` reports success, the registry can take several minutes to list the new version. Confirm each package with `npm view <name>@<version>` before announcing the release or re-running the workflow.
+
 Confirm all four versions and provenance attestations on npm, then update `SECURITY.md` and the documentation release status to name the supported npm line.
 
 npm versions are immutable. Do not attempt to overwrite a bad release. Deprecate it with a precise reason, fix forward with a new patch version, and publish a GitHub advisory if the defect affects security.
