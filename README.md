@@ -2,7 +2,7 @@
 
 Domstamp captures the browser state an automation agent could perceive at a specific moment. The core is framework-neutral: React, Vue, Angular, Svelte, server-rendered HTML, and vanilla DOM all produce the same snapshot model, while browser automation tools plug in through typed adapters.
 
-Current source release: **`0.3.0` preview**. The package boundary and guarded release workflow are ready, but the npm packages have not been published.
+Current release: **`0.3.0` preview**, published to npm with provenance as `domstamp`, `@domstamp/playwright`, `@domstamp/puppeteer`, and `@domstamp/tq1`.
 
 [Documentation](https://zuub-don.github.io/domstamp/) · [**Architecture walkthrough**](https://zuub-don.github.io/domstamp/architecture/) · [Public API](docs/PUBLIC_API.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -177,7 +177,7 @@ The gym emits Playwright traces, screenshots, exact chaos plans, replay commands
 
 ## Release path
 
-Schema 3, explicit schema-1/schema-2 migration, evidence provenance, instrumented closed roots, structural redaction, Playwright accessibility/pixels, the Puppeteer adapter, conformance gym, searchable documentation, and guarded release automation are ready for evaluation. See [RELEASING.md](docs/RELEASING.md) for the candidate gate and first-publication prerequisites, and [DESIGN_REVIEW.md](docs/DESIGN_REVIEW.md) for the remaining `1.0` work.
+Schema 3, explicit schema-1/schema-2 migration, evidence provenance, instrumented closed roots, structural redaction, Playwright accessibility/pixels, the Puppeteer adapter, conformance gym, searchable documentation, and guarded release automation are ready for evaluation. See [RELEASING.md](docs/RELEASING.md) for the release gate, publication procedure, and recovery path, and [DESIGN_REVIEW.md](docs/DESIGN_REVIEW.md) for the remaining `1.0` work.
 
 ## Security and license
 

@@ -56,4 +56,4 @@ The decoder applies compressed and expanded byte ceilings plus depth, string-tab
 
 ## Reporting vulnerabilities
 
-Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/zuub-don/domstamp/security/advisories/new). Do not report vulnerabilities through a public issue. No npm version is supported yet because no package has been published.
+Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/zuub-don/domstamp/security/advisories/new). Do not report vulnerabilities through a public issue. Only the latest `0.3.x` npm release receives security fixes.

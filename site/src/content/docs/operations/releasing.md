@@ -56,4 +56,6 @@ At `1.0`, every schema accepted by the `1.0` reader will remain readable through
 
 ## Recovery
 
+After `npm publish` reports success, the registry can take several minutes to list the new version. Confirm each package with `npm view <name>@<version>` before announcing the release or re-running the workflow.
+
 npm versions are immutable. Do not overwrite or silently unpublish a defective release. Deprecate it with a precise reason, fix forward with a patch, and use a GitHub security advisory when appropriate.

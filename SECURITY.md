@@ -14,4 +14,4 @@ Use an isolated browser context and container, avoid ambient credentials, and co
 
 ## Supported versions
 
-No npm version is currently supported. This section will be updated when the first package is published.
+Only the latest `0.3.x` npm release receives security fixes. The `0.1.0` and `0.2.0` source previews were never published to npm, and the `0.0.0-stage` registry entries are not releases; none of these are supported.

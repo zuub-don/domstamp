@@ -11,10 +11,6 @@ Domstamp is ESM-only and requires Node.js 22 or later.
 npm install domstamp @domstamp/playwright playwright-core
 ```
 
-:::caution[Not yet published]
-These packages are not on the npm registry yet; the command above will 404 until the first release ships. Check [Release status](../../operations/release-status/) for current status.
-:::
-
 If your project already uses `@playwright/test` or `playwright`, its compatible `playwright-core` installation satisfies the peer dependency. The example below imports `chromium` from `playwright`; if you installed only `playwright-core`, import it from `playwright-core` instead.
 
 ## Capture a page
@@ -80,10 +76,6 @@ Persistent mutation instability returns `UNSTABLE_CAPTURE` as a warning. Expecte
 ```bash
 npm install @domstamp/tq1
 ```
-
-:::caution[Not yet published]
-This package is not on the npm registry yet; the command above will 404 until the first release ships. Check [Release status](../../operations/release-status/) for current status.
-:::
 
 ```ts
 import { encodeTq1, decodeTq1 } from '@domstamp/tq1';
