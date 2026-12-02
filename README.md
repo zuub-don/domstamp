@@ -2,7 +2,7 @@
 
 Domstamp captures the browser state an automation agent could perceive at a specific moment. The core is framework-neutral: React, Vue, Angular, Svelte, server-rendered HTML, and vanilla DOM all produce the same snapshot model, while browser automation tools plug in through typed adapters.
 
-Current release: **`0.3.0` preview**, published to npm with provenance as `domstamp`, `@domstamp/playwright`, `@domstamp/puppeteer`, and `@domstamp/tq1`.
+Current release: **`0.3.1` preview**, published to npm with provenance as `domstamp`, `@domstamp/playwright`, `@domstamp/puppeteer`, and `@domstamp/tq1`.
 
 [Documentation](https://zuub-don.github.io/domstamp/) · [**Architecture walkthrough**](https://zuub-don.github.io/domstamp/architecture/) · [Public API](docs/PUBLIC_API.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 

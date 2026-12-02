@@ -1,6 +1,6 @@
 {
   "name": "domstamp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Framework-neutral, lossless browser-state snapshot orchestration for automation and AI agents.",
   "keywords": [
     "browser-automation",

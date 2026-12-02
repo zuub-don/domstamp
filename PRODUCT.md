@@ -28,7 +28,7 @@ Readers work in TypeScript projects, Playwright automation, CI environments, Doc
 
 ## Capabilities and Constraints
 
-- The current public package set is `domstamp`, `@domstamp/playwright`, `@domstamp/puppeteer`, and `@domstamp/tq1`; `0.3.0` is published on npm.
+- The current public package set is `domstamp`, `@domstamp/playwright`, `@domstamp/puppeteer`, and `@domstamp/tq1`; the current npm release is `0.3.1`.
 - The core is application-framework and browser-driver independent through generic adapters.
 - The Playwright adapter supports accessible DOM, open Shadow DOM, opt-in instrumented author-created closed roots, template contents, interaction state, same- and cross-origin frames, ARIA perception trees, screenshots, and masked pixels.
 - The Puppeteer adapter proves cross-driver DOM capture but does not advertise accessibility or pixels.
